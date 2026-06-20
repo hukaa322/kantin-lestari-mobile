@@ -6,6 +6,7 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  TextInput,
   Image,
 } from 'react-native';
 
@@ -13,7 +14,7 @@ import { router } from 'expo-router';
 
 export default function Dashboard() {
   const [produkDb, setProdukDb] = useState<any[]>([]);
-
+const [search, setSearch] = useState('');
 useEffect(() => {
   loadProduk();
 }, []);
@@ -27,6 +28,11 @@ const loadProduk = async () => {
     setProdukDb(data || []);
   }
 };
+const filteredProduk = produkDb.filter((item) =>
+  item.nama
+    ?.toLowerCase()
+    .includes(search.toLowerCase())
+);
 const menu = [
   {
     nama: '🍜 Nasi Goreng',
@@ -155,6 +161,30 @@ const menu = [
       <Text style={styles.menuTitle}>
         🍽️ Daftar Menu
       </Text>
+      <TextInput
+  style={{
+    backgroundColor: '#fff',
+    marginHorizontal: 15,
+    marginBottom: 15,
+    borderRadius: 10,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#ddd',
+  }}
+  placeholder="🔍 Cari produk..."
+  value={search}
+  onChangeText={setSearch}
+/>
+
+<Text
+  style={{
+    marginHorizontal: 15,
+    marginBottom: 10,
+    color: '#666',
+  }}
+>
+  Ditemukan {filteredProduk.length} produk
+</Text>
 <View style={styles.infoCard}>
   <Text style={styles.cardTitle}>
     🔥 Menu Terlaris Hari Ini

@@ -1,4 +1,5 @@
 import React from 'react';
+import { supabase } from '../lib/supabase';
 import {
   View,
   Text,
@@ -12,12 +13,13 @@ import {
 import { useLocalSearchParams } from 'expo-router';
 
 export default function Checkout() {
-  const {
-    nama,
-    harga,
-    levelPedas,
-    request,
-  } = useLocalSearchParams();
+const {
+  nama,
+  harga,
+  jumlah,
+  levelPedas,
+  request,
+} = useLocalSearchParams();
 
   const namaMenu = nama
     ? String(nama)
@@ -34,8 +36,46 @@ export default function Checkout() {
   const catatan = request
     ? String(request)
     : '-';
+const qty = jumlah
+  ? Number(jumlah)
+  : 1;
+
+const hargaAngka = Number(
+  hargaMenu.replace(/[^\d]/g, '')
+);
+
+const totalBayar =
+  hargaAngka * qty;
+
+  const simpanPesanan = async () => {
+  const { error } = await supabase
+    .from('pesanan')
+    .insert({
+      nama_produk: namaMenu,
+      harga: hargaAngka,
+      jumlah: qty,
+      total: totalBayar,
+      level_pedas: level,
+      catatan: catatan,
+    });
+
+  if (error) {
+    Alert.alert(
+      'Error',
+      error.message
+    );
+    return false;
+  }
+
+  return true;
+};
 
   const pesanWhatsApp = async () => {
+
+  const berhasil =
+    await simpanPesanan();
+
+  if (!berhasil) return;
     const nomor = '6288801394992';
 
     const pesan = `Halo Kantin Lestari,
@@ -49,7 +89,9 @@ Saya ingin memesan:
 📝 Request :
 ${catatan}
 
-💰 Harga : ${hargaMenu}
+📦 Jumlah : ${qty}
+
+💰 Total : Rp ${totalBayar.toLocaleString('id-ID')}
 
 Terima kasih.`;
 
@@ -89,6 +131,9 @@ Terima kasih.`;
         <Text style={styles.item}>
           📝 Request : {catatan}
         </Text>
+        <Text style={styles.item}>
+  📦 Jumlah : {qty}
+</Text>
       </View>
 
       <View style={styles.card}>
@@ -100,9 +145,9 @@ Terima kasih.`;
           {namaMenu}
         </Text>
 
-        <Text style={styles.total}>
-          {hargaMenu}
-        </Text>
+<Text style={styles.total}>
+  Rp {totalBayar.toLocaleString('id-ID')}
+</Text>
       </View>
 
       <View style={styles.card}>

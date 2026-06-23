@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -36,6 +36,9 @@ export default function Keranjang() {
   const hargaAngka = Number(
     hargaMenu.replace(/[^\d]/g, '')
   );
+  const [jumlah, setJumlah] = useState(1);
+
+const totalHarga = hargaAngka * jumlah;
 
   const hapusKeranjang = () => {
     Alert.alert(
@@ -78,9 +81,67 @@ export default function Keranjang() {
           📝 Request : {catatan}
         </Text>
 
-        <Text style={styles.info}>
-          Jumlah : 1
-        </Text>
+<View
+  style={{
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+  }}
+>
+  <TouchableOpacity
+    style={{
+      backgroundColor: '#D32F2F',
+      paddingHorizontal: 15,
+      paddingVertical: 8,
+      borderRadius: 8,
+    }}
+    onPress={() => {
+      if (jumlah > 1) {
+        setJumlah(jumlah - 1);
+      }
+    }}
+  >
+    <Text
+      style={{
+        color: '#fff',
+        fontSize: 18,
+        fontWeight: 'bold',
+      }}
+    >
+      -
+    </Text>
+  </TouchableOpacity>
+
+  <Text
+    style={{
+      marginHorizontal: 20,
+      fontSize: 18,
+      fontWeight: 'bold',
+    }}
+  >
+    {jumlah}
+  </Text>
+
+  <TouchableOpacity
+    style={{
+      backgroundColor: '#4CAF50',
+      paddingHorizontal: 15,
+      paddingVertical: 8,
+      borderRadius: 8,
+    }}
+    onPress={() => setJumlah(jumlah + 1)}
+  >
+    <Text
+      style={{
+        color: '#fff',
+        fontSize: 18,
+        fontWeight: 'bold',
+      }}
+    >
+      +
+    </Text>
+  </TouchableOpacity>
+</View>
       </View>
 
       <View style={styles.totalCard}>
@@ -88,9 +149,9 @@ export default function Keranjang() {
           Total Pembayaran
         </Text>
 
-        <Text style={styles.total}>
-          Rp {hargaAngka.toLocaleString('id-ID')}
-        </Text>
+<Text style={styles.total}>
+  Rp {totalHarga.toLocaleString('id-ID')}
+</Text>
       </View>
 
       <TouchableOpacity
@@ -98,12 +159,13 @@ export default function Keranjang() {
         onPress={() =>
           router.push({
             pathname: '/checkout',
-            params: {
-              nama: namaMenu,
-              harga: hargaMenu,
-              levelPedas: level,
-              request: catatan,
-            },
+params: {
+  nama: namaMenu,
+  harga: hargaMenu,
+  jumlah: jumlah,
+  levelPedas: level,
+  request: catatan,
+},
           })
         }
       >

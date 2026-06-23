@@ -330,6 +330,14 @@ style={styles.menuCard}
 
 
 </View>
+<TouchableOpacity
+  style={styles.logoutButton}
+  onPress={() => router.replace('/login')}
+>
+  <Text style={styles.logoutText}>
+    🚪 Logout
+  </Text>
+</TouchableOpacity>
       <Text style={styles.footer}>
         © 2026 Kantin Lestari
       </Text>
@@ -487,6 +495,20 @@ menuImage: {
   borderRadius: 12,
   marginBottom: 10,
   resizeMode: 'cover',
+},
+logoutButton: {
+  backgroundColor: '#D32F2F',
+  marginHorizontal: 15,
+  marginBottom: 20,
+  padding: 15,
+  borderRadius: 12,
+},
+
+logoutText: {
+  color: '#FFFFFF',
+  textAlign: 'center',
+  fontWeight: 'bold',
+  fontSize: 16,
 },
   footer: {
     textAlign: 'center',

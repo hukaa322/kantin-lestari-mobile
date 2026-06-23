@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { setRole } from '../lib/auth';
 import {
   View,
   Text,
@@ -14,17 +15,10 @@ export default function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
-  const login = () => {
-    if (username === 'admin' && password === '123') {
-      router.replace('/(tabs)/dashboard');
-    } else {
-      Alert.alert(
-        'Login Gagal',
-        'Username atau Password salah'
-      );
-    }
-  };
-
+const login = () => {
+  alert('Login Berhasil');
+  router.replace('/(tabs)/dashboard');
+};
   return (
     <View style={styles.container}>
 
@@ -63,17 +57,16 @@ export default function Login() {
           🔐 Login Admin
         </Text>
       </TouchableOpacity>
-
-      <TouchableOpacity
-        style={styles.pelangganButton}
-        onPress={() =>
-          router.replace('/(tabs)/dashboard')
-        }
-      >
-        <Text style={styles.buttonText}>
-          🛒 Masuk Sebagai Pelanggan
-        </Text>
-      </TouchableOpacity>
+<TouchableOpacity
+  style={styles.pelangganButton}
+  onPress={() => {
+    router.replace('/dashboard-pelanggan');
+  }}
+>
+  <Text style={styles.buttonText}>
+    🛒 Masuk Sebagai Pelanggan
+  </Text>
+</TouchableOpacity>
 
     </View>
   );

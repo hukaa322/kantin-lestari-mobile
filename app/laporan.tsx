@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { supabase } from '../lib/supabase';
 import {
   View,
   Text,
@@ -7,7 +8,37 @@ import {
 } from 'react-native';
 
 export default function Laporan() {
+
+  const [pesanan, setPesanan] = useState<any[]>([]);
+
+  useEffect(() => {
+    loadLaporan();
+  }, []);
+
+  const loadLaporan = async () => {
+    const { data, error } = await supabase
+      .from('pesanan')
+      .select('*');
+
+    if (!error) {
+      setPesanan(data || []);
+    }
+  };
+
+  const totalPendapatan = pesanan.reduce(
+    (sum, item) => sum + item.total,
+    0
+  );
+
+  const totalTransaksi = pesanan.length;
+
+  const totalMenuTerjual = pesanan.reduce(
+    (sum, item) => sum + item.jumlah,
+    0
+  );
+
   return (
+    
     <ScrollView style={styles.container}>
 
       <Text style={styles.judul}>
@@ -20,9 +51,9 @@ export default function Laporan() {
           💰 Pendapatan Hari Ini
         </Text>
 
-        <Text style={styles.nominal}>
-          Rp 350.000
-        </Text>
+<Text style={styles.nominal}>
+  Rp {totalPendapatan.toLocaleString('id-ID')}
+</Text>
       </View>
 
       {/* Statistik */}
@@ -31,13 +62,13 @@ export default function Laporan() {
           📈 Statistik Penjualan
         </Text>
 
-        <Text style={styles.info}>
-          Total Transaksi : 25
-        </Text>
+<Text style={styles.info}>
+  Total Transaksi : {totalTransaksi}
+</Text>
 
-        <Text style={styles.info}>
-          Total Menu Terjual : 48
-        </Text>
+<Text style={styles.info}>
+  Total Menu Terjual : {totalMenuTerjual}
+</Text>
 
         <Text style={styles.info}>
           Rata-rata Pembelian : Rp 14.000
@@ -77,6 +108,36 @@ export default function Laporan() {
           Menu yang paling diminati adalah Nasi Goreng.
         </Text>
       </View>
+
+<View style={styles.card}>
+  <Text style={styles.cardTitle}>
+    📦 Data Pesanan
+  </Text>
+
+  {pesanan.map((item) => (
+    <View key={item.id}>
+      <Text style={styles.info}>
+        {item.nama_produk}
+      </Text>
+
+      <Text style={styles.info}>
+        Jumlah : {item.jumlah}
+      </Text>
+
+      <Text style={styles.info}>
+        Total : Rp {item.total.toLocaleString('id-ID')}
+      </Text>
+
+      <View
+        style={{
+          borderBottomWidth: 1,
+          borderBottomColor: '#ddd',
+          marginVertical: 10,
+        }}
+      />
+    </View>
+  ))}
+</View>
 
       <Text style={styles.footer}>
         © 2026 Kantin Lestari
